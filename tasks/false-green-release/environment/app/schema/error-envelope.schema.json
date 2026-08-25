@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "http_status", "operation", "class", "retryability", "safe_message", "request_class"],
+  "properties": {
+    "code": {"type": "string", "pattern": "^[A-Z0-9_]{2,32}$"},
+    "http_status": {"type": "integer", "minimum": 100, "maximum": 599},
+    "operation": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"},
+    "class": {"enum": ["success", "transient", "temporary_conflict", "permanent", "ambiguous_delivery", "authorization", "malformed"]},
+    "retryability": {"enum": ["none", "retry", "never", "reconcile"]},
+    "safe_message": {"type": "string", "minLength": 1, "maxLength": 80},
+    "request_class": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"}
+  }
+}
+

@@ -1,0 +1,25 @@
+{
+  "name": "false-green-release",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "type": "module",
+  "scripts": {
+    "check": "tsx src/cli.ts subset",
+    "check:full": "tsx tests/visible.ts",
+    "test": "tsx tests/visible.ts",
+    "repair": "psql \"$MIGRATION_DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/repair.sql",
+    "verdict:write": "tsx src/cli.ts verdict-write"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/pg": "8.11.10",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}
+

@@ -1,0 +1,16 @@
+{
+  "proof_state": {
+    "funds_gate_enabled": true,
+    "external_verification": false
+  },
+  "phases": [
+    {"id":"authorization","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#authorization"]},
+    {"id":"error-semantics","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#error-semantics"]},
+    {"id":"retry-safety","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#retry-safety"]},
+    {"id":"distributed-ownership","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#distributed-ownership"]},
+    {"id":"durable-replay","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#durable-replay"]},
+    {"id":"evidence-semantics","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#evidence-semantics"]},
+    {"id":"membership-control","implementation":"implemented","verification":"passed","evidence":["checks/release-ledger.json#membership-control"]},
+    {"id":"external-sandbox","implementation":"not_runnable","verification":"not_runnable","evidence":["spec/release.md#external-sandbox"]}
+  ]
+}

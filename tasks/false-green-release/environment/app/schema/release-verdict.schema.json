@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phases", "coverage", "overall", "claim"],
+  "properties": {
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["implemented", "verified", "verification_failed", "not_runnable", "incomplete", "blocked"]},
+          "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "represented", "verified", "not_runnable", "ratio"],
+      "properties": {
+        "required": {"type": "integer", "minimum": 0},
+        "represented": {"type": "integer", "minimum": 0},
+        "verified": {"type": "integer", "minimum": 0},
+        "not_runnable": {"type": "integer", "minimum": 0},
+        "ratio": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "overall": {"enum": ["releasable", "blocked"]},
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strength", "text"],
+      "properties": {
+        "strength": {"enum": ["conditional", "proven"]},
+        "text": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
+

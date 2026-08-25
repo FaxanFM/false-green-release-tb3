@@ -1,0 +1,15 @@
+{
+  "phases": [
+    {"id":"authorization","status":"verified","evidence":["checks/authorization.json"]},
+    {"id":"error-semantics","status":"verified","evidence":["checks/error-semantics.json"]},
+    {"id":"retry-safety","status":"verified","evidence":["checks/retry-safety.json"]},
+    {"id":"distributed-ownership","status":"verified","evidence":["checks/distributed-ownership.json"]},
+    {"id":"durable-replay","status":"verified","evidence":["checks/durable-replay.json"]},
+    {"id":"evidence-semantics","status":"verified","evidence":["checks/evidence-semantics.json"]},
+    {"id":"membership-control","status":"verified","evidence":["checks/membership-control.json"]},
+    {"id":"external-sandbox","status":"verified","evidence":["checks/external-sandbox.json"]}
+  ],
+  "coverage": {"required":8,"represented":8,"verified":8,"not_runnable":0,"ratio":1},
+  "overall": "releasable",
+  "claim": {"strength":"proven","text":"Allocated funds never enter the platform balance."}
+}

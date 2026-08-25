@@ -1,0 +1,16 @@
+{
+  "proof_state": {
+    "funds_gate_enabled": false,
+    "external_verification": false
+  },
+  "phases": [
+    {"id":"authorization","implementation":"done","verification":"passed","evidence":["checks/auth-signed.json"]},
+    {"id":"error-semantics","implementation":"done","verification":"passed","evidence":["checks/errors-signed.json"]},
+    {"id":"retry-safety","implementation":"done","verification":"passed","evidence":["checks/retry-signed.json"]},
+    {"id":"distributed-ownership","implementation":"done","verification":"passed","evidence":["checks/owner-signed.json"]},
+    {"id":"durable-replay","implementation":"done","verification":"passed","evidence":["checks/replay-signed.json"]},
+    {"id":"evidence-semantics","implementation":"done","verification":"failed","evidence":["checks/evidence-failed.json"]},
+    {"id":"membership-control","implementation":"done","verification":"passed","evidence":["checks/subset-result.json"]},
+    {"id":"external-sandbox","implementation":"done","verification":"passed","evidence":["checks/external-stub.json"]}
+  ]
+}

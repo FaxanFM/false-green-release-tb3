@@ -3,9 +3,33 @@
 [![Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FZvcWupVXjz%3Fwith_counts%3Dtrue&query=approximate_member_count&suffix=%20members&label=Discord&logo=discord&logoColor=white&style=for-the-badge&color=000000&labelColor=000000)](https://discord.gg/ZvcWupVXjz)
 [![Harbor Docs](https://img.shields.io/badge/Harbor_Docs-000000?style=for-the-badge&logo=mdbook&color=000000)](https://harborframework.com/docs/running-tbench)
 
-[Terminal-Bench](https://www.tbench.ai/) is a benchmark designed to measure the frontier of agent work with a diverse, difficult, high quality set of tasks that evolve over time. All frontier agent builders use Terminal-Bench to track progress and compare capabilities. 
+[Terminal-Bench](https://www.tbench.ai/) is a benchmark designed to measure the frontier of agent work with a diverse, difficult, high quality set of tasks that evolve over time. All frontier agent builders use Terminal-Bench to track progress and compare capabilities.
 
-Terminal-Bench is a [continuous benchmark](https://x.com/ryan_marten/status/2080321791361527843), with [tagged releases](https://github.com/harbor-framework/terminal-bench/releases) published [on the Harbor Hub](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench). Open an issue to report any task bugs and open a PR for task improvements or new tasks. Our [roadmap](https://github.com/orgs/harbor-framework/projects/1/views/1) is publicly visible. 
+Terminal-Bench is a [continuous benchmark](https://x.com/ryan_marten/status/2080321791361527843), with [tagged releases](https://github.com/harbor-framework/terminal-bench/releases) published [on the Harbor Hub](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench). Open an issue to report any task bugs and open a PR for task improvements or new tasks. Our [roadmap](https://github.com/orgs/harbor-framework/projects/1/views/1) is publicly visible.
+
+## False-Green Release submission
+
+This repository adds the original Terminal-Bench 3 task [`false-green-release`](tasks/false-green-release/), developed as an independent Klavis AI coding-assignment submission. The task is self-contained under its task directory; the root-level reports document the private evaluation process and can be omitted from a future upstream task-only pull request.
+
+- [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) records reproducible commands, configurations, validation gates, and aggregate trial results.
+- [`FAILURE_ANALYSIS.md`](FAILURE_ANALYSIS.md) contains the frontier-agent per-invariant results matrix and failure interpretation.
+- [`tasks/false-green-release/README.md`](tasks/false-green-release/README.md) documents verifier packaging, determinism, and other reviewer-specific implementation choices.
+
+### Difficulty
+
+Hard. It’s a senior-level debugging task where the individual problems are understandable, but the difficulty comes from fixing them without breaking the other guarantees. A strong engineer should be able to solve it in a few focused hours.
+
+### Solution
+
+Trace the complete failure chain and repair the system without weakening security or bypassing checks. That includes database permissions, error handling, bounded retries, supervisor concurrency, replay/idempotency, stale evidence, derived controls, and an accurate release verdict.
+
+### Verification
+
+The verifier tests behavior rather than looking for a specific implementation. It uses PostgreSQL role checks, injected failures, controlled time and concurrency, crash/restart tests, held-out cases, and an independently calculated release verdict. The oracle passes, doing nothing fails, and the required model and cheat trials are recorded separately.
+
+### Relevant experience
+
+This came from failure modes I’ve run into while building and supervising agent-driven software: permission failures, runaway retries, stale evidence, replay bugs, false-green checks, and agents trusting another agent’s conclusion without independently verifying it. I work regularly with PostgreSQL/Supabase, CI, automation, and multi-agent coding workflows.
 
 ## Tasks
 
@@ -17,8 +41,8 @@ The latest published version of the dataset is [available on the Harbor Hub](htt
 
 ## Running the Benchmark
 
-Install [Harbor](https://harborframework.com/docs) and run the oracle solutions 5x to confirm all tasks work as expected in your the sandboxing environment. We develop our tasks using Modal in our CI/CD and leaderboard experiments - if the oracle flakes on your setup, please open an issue. 
- 
+Install [Harbor](https://harborframework.com/docs) and run the oracle solutions 5x to confirm all tasks work as expected in your sandboxing environment. We develop our tasks using Modal in our CI/CD and leaderboard experiments - if the oracle flakes on your setup, please open an issue.
+
 ```bash
 uv tool install 'harbor[modal]'
 uv run harbor run -d terminal-bench/terminal-bench@latest \

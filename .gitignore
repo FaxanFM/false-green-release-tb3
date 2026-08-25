@@ -1,5 +1,33 @@
-# Environment
+# Environment and local secrets
 .env
+.env.*
+!.env.example
+!.env.template
+.envrc
+/.secrets/
+/.codex/
+/.claude/
+auth.json
+credentials.json
+credentials.*.json
+*.token
+*_token.txt
+*oauth*.txt
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local assignment and multi-agent coordination (never publish)
+/Klavis AI Coding Assignment.md
+/MULTI_AGENT_COORDINATION.md
+/TB3_TASK_DESIGN.md
+/TB3_TASK_DESIGN_ADDENDUM.md
+/*.local.md
+/*.private.md
+/*_LOCAL.md
+/.coordination/
+/.agent-worktrees/
 
 # Python
 __pycache__/
@@ -20,9 +48,32 @@ task-proposal-results/
 
 # Node
 node_modules/
+/.pnpm-store/
 
 # Harbor
 jobs/
+/trial-output/
+/artifacts/
+/harbor-output/
+/reviewer-output/
+/.harbor/
+/result.json
+/verdicts.json
+/upload.log
+
+# Local captures and scratch files
+/*.log
+/*.dump
+/*.patch
+/*.tmp
+/*.temp
+/*.bak
+/*.sqlite
+/*.sqlite3
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
 
 # Harbor datasets
 datasets/
